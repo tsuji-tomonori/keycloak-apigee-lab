@@ -38,6 +38,8 @@ jobs:
         run: |
           export COMPOSE_PROJECT_NAME="kcalab-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           python scripts/with_management.py -- python -m tests.management
+      - name: Verify the management console in Chromium
+        run: python tests/console_browser.py
       - name: Remove the throwaway stack
         if: always()
         uses: ./

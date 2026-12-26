@@ -18,6 +18,26 @@ docker compose up
 
 停止するには Ctrl+C を押し、`docker compose down` を実行します。管理画面の変更は保存されません。テスト専用のパスワードを使い、ホストへの公開はループバックだけに限定しています。
 
+## ブラウザでアプリを登録して JWT と API を試す
+
+[管理コンソール](http://localhost:3000/console) を開きます。既存のラボを更新したときは、`docker compose up --build` で再起動してください。
+
+1. **Applications → Application を作成** で初期値のまま「作成」を押します。API Product に `hr-read` を選ぶと、Apigee の Developer App も同時に作成されます。
+2. **JWT・API テスト → 社員ログイン** で `user02` と `Lab-pass-123` を入力します。Access Token と ID Token のタブで、署名検証済みのクレームを確認します。
+3. **API を実行** で `/hr/me` は 200、別部署の E004 は 403、無効な API キーでは 401 を確認できます。
+4. **Applications** で作ったアプリの名前を押し、Client Metadata の `tier` を `premium` に変更します。再発行するまでは元の JWT が表示されます。**Client Credentials** で再発行すると新しい値が入り、社員属性がないため社員 API は 403 を返します。
+
+| 画面 | 試せる操作 |
+|---|---|
+| Applications / Users | Application 作成、client_metadata、app_metadata、user_metadata の編集 |
+| SAML 属性 | 属性名の対応とユーザー別の値を確認。変更は [設定ファイル](docs/management.md) で行います |
+| API proxies / API products | 同梱テンプレートから test へデプロイ、許可するリソースの登録 |
+| Developers / Apps | 所有者の登録、Application・Product と App の関連付け |
+
+[Python の管理 API](docs/management.md) と同じローカルデータを使います。別プロセスで変更した場合は「再読み込み」を押します。社員ログインを試すアプリのコールバック URL は `http://localhost:3000/console/callback` です。初期登録済みの demo-bff は別のコールバックを使うため、テスト用のアプリを新しく作成してください。
+
+画面はローカル動作確認用です。管理 API 呼び出しと認可コード交換は web 内の FastAPI が担当し、シークレット・生のトークン・API キーを画面に渡しません。メタデータとクレームは画面に表示されるため、実データや秘密情報を入れないでください。「トークンを破棄」はこの画面のセッションだけを削除します。管理者ログインは設けていないため、ポートを外部に公開しないでください。web 再起動時にラボのデータは初期化されます。
+
 ## Python から動的にリソースを登録する
 
 [管理 API と JWT の検証手順](docs/management.md) では、公式の auth0-python と Apigee REST API を使い、Application、Client Grant、Proxy、Developer、Product、App を登録してログインします。[登録アプリの例](examples/provision.py) と [結合テスト](tests/management.py) を同梱しています。ラボの起動後に別のターミナルで実行してください。

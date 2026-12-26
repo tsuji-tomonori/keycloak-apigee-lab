@@ -15,6 +15,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .bootstrap import setup
 from .common import CLIENTS, GATE, HTTP, ISSUER, PEOPLE, ROOT, SAML, WEB
+from .console import router as console_router
 from .oidc import authorize, exchange
 
 status = {"ready": False, "message": "起動中"}
@@ -211,3 +212,7 @@ def lab_jwks():
     from .keys import JWK
 
     return {"keys": [JWK]}
+
+
+# Local operations share the origin check, cache policy and CSP above.
+app.include_router(console_router)
