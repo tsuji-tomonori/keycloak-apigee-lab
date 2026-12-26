@@ -122,6 +122,13 @@ def main():
     uid = "samlp|entra|user02"
     before = auth.users.get(uid)
     try:
+        assert uid in {u.user_id for u in auth.users.list(per_page=2)}
+        assert c.client_id in {row.client_id for row in auth.clients.list(per_page=1)}
+        (grant,) = list(auth.client_grants.list(client_id=c.client_id))
+        assert grant.audience == AUD
+        assert auth.client_grants.update(grant.id, scope=[]).scope == []
+        auth.client_grants.update(grant.id, scope=["employee:read"])
+        print("PASS SDK users / clients / client grants pagination and update", flush=True)
         auth.users.update(
             uid, app_metadata={"region": "test-region"}, user_metadata={"language": "en"}
         )

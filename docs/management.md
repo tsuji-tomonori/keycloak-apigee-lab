@@ -92,7 +92,7 @@ Action が発行する項目の接頭辞は `https://hr.example.test/` です。
 
 ## 互換範囲
 
-- **Auth0** は `/api/v2/clients` の作成・取得・一覧・部分更新・削除、`/api/v2/client-grants` の作成・一覧・削除、ユーザー取得とメタデータ更新、`/authorize`、`/oauth/token`、Discovery、JWKS、userinfo の一部を提供します。regular_web、non_interactive、localhost または 127.0.0.1 のポート付き固定コールバックに対応します。管理用 audience は `https://localhost:4443/api/v2/`、社員 API は `https://hr.example.test` です。認可コード交換にはクライアントシークレットと PKCE S256 の両方を送るため、テストではこの交換だけ requests を使います。公開クライアント、Refresh Token、任意の検索・ページングや権限モデルは対象外です。
+- **Auth0** は `/api/v2/clients` の作成・取得・一覧・部分更新・削除、`/api/v2/client-grants` の作成・一覧・スコープ更新・削除、ユーザー取得とメタデータ更新、`/authorize`、`/oauth/token`、Discovery、JWKS、userinfo の一部を提供します。regular_web、non_interactive、localhost または 127.0.0.1 のポート付き固定コールバックに対応します。管理用 audience は `https://localhost:4443/api/v2/`、社員 API は `https://hr.example.test` です。認可コード交換にはクライアントシークレットと PKCE S256 の両方を送るため、テストではこの交換だけ requests を使います。公開クライアント、Refresh Token、任意の検索・ページングや権限モデルは対象外です。
 - **発行者** は互換入口で `https://localhost:4443/` です。Keycloak の署名と対象を検証し、Action の結果を加えてラボの鍵で RS256 署名します。既存の 3000 番画面と demo-bff は Keycloak 直結で、追加の JavaScript を実行しません。Action の検証は互換入口からログインしてください。
 - **Actions** はローカルの信頼できる JS を Node.js で実行します。event の一部、setCustomClaim と access.deny に対応します。隔離されたサンドボックスではありません。任意のコードの API 登録、外部パッケージ、Auth0 の Secrets、トリガー管理機能は提供しません。
 - **Apigee** は `/v1/organizations/lab` 以下の developers、apiproducts、developers/{email}/apps の登録・取得・一覧・更新・削除、apis の ZIP import と test への deploy・解除・削除を扱います。Proxy は [同梱テンプレート](../app/bundle.py) の名前と単一階層の BasePath の変更に限定します。独自ポリシー・任意の外部 URL は受け付けません。例は [結合テスト](../tests/management.py) にあります。Product は test、auto、proxies と apiResources の明示指定が必要です。App 名はラボ内で一意にし、auth0_client_id を設定します。課金、IAM、割当量や手動承認は再現しません。

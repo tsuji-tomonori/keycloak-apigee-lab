@@ -12,7 +12,7 @@ from urllib.parse import unquote_plus, urlencode
 
 import httpx
 import jwt
-from fastapi import Depends, FastAPI, HTTPException, Request, Response
+from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
 from fastapi.responses import JSONResponse, RedirectResponse
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
@@ -304,19 +304,51 @@ def grant(body: dict):
 
 
 @app.get("/api/v2/client-grants", dependencies=admin)
-def list_grants(client_id: str = "", audience: str = ""):
-    return [
-        g
-        for g in grants.values()
-        if (not client_id or client_id == g["client_id"])
-        and (not audience or g["audience"] == audience)
-    ]
+def list_grants(
+    client_id: str = "",
+    audience: str = "",
+    include_totals: bool = False,
+    cursor: str = Query("", alias="from"),
+    take: int = Query(50, ge=1, le=100),
+):
+    with lock:
+        rows = [
+            g
+            for g in grants.values()
+            if (not client_id or client_id == g["client_id"])
+            and (not audience or g["audience"] == audience)
+        ]
+    start = 0
+    if cursor:
+        try:
+            start = [g["id"] for g in rows].index(cursor) + 1
+        except ValueError:
+            raise HTTPException(400, "unknown_cursor")
+    items = rows[start : start + take]
+    if not include_totals:
+        return items
+    result = {"client_grants": items}
+    if start + take < len(rows):
+        result["next"] = items[-1]["id"]
+    return result
+
+
+@app.patch("/api/v2/client-grants/{gid}", dependencies=admin)
+def update_grant(gid: str, body: dict):
+    with lock:
+        if gid not in grants:
+            raise HTTPException(404, "not_found")
+        if set(body) != {"scope"} or body["scope"] not in ([], ["employee:read"]):
+            raise HTTPException(400, "invalid_scope")
+        grants[gid] = {**grants[gid], "scope": body["scope"]}
+        return grants[gid]
 
 
 @app.delete("/api/v2/client-grants/{gid}", dependencies=admin)
 def revoke(gid: str):
-    if not grants.pop(gid, None):
-        raise HTTPException(404, "not_found")
+    with lock:
+        if not grants.pop(gid, None):
+            raise HTTPException(404, "not_found")
     return Response(status_code=204)
 
 
@@ -326,8 +358,28 @@ def by_email(email: str):
 
 
 @app.get("/api/v2/users", dependencies=admin)
-def list_users():
-    return list(users.values())
+def list_users(
+    page: int = Query(0, ge=0),
+    per_page: int = Query(50, ge=1, le=100),
+    include_totals: bool = False,
+    fields: str = "",
+    include_fields: bool = True,
+    q: str = "",
+):
+    if q:
+        raise HTTPException(400, "use_users_by_email")
+    start = page * per_page
+    rows = list(users.values())
+    items = [view(v, fields, include_fields) for v in rows[start : start + per_page]]
+    if not include_totals:
+        return items
+    return {
+        "users": items,
+        "start": start,
+        "limit": per_page,
+        "length": len(items),
+        "total": len(rows),
+    }
 
 
 @app.get("/api/v2/users/{uid}", dependencies=admin)

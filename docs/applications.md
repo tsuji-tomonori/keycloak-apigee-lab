@@ -2,6 +2,8 @@
 
 アプリが見る接続先は「OIDC の発行者」と「API の入口」の 2 つです。社員ログインの SAML 設定は認可サーバーが担当します。アプリは Entra ID の SAML 応答を直接解析する必要がありません。
 
+アプリ自体を動的に作る場合や JWT にアプリ属性を追加する場合は、[Python の管理 API 連携](management.md) を使用してください。以下は設定ファイルで事前登録し、Keycloak へ直接つなぐ方法です。
+
 ## 1. ローカル用のアプリを登録する
 
 例として在庫アプリを登録します。ラボの [clients.json](../clients.json) に配列の要素を追加します。
@@ -22,7 +24,7 @@ docker compose up -d --wait --wait-timeout 480 --force-recreate
 | 項目 | 設定 |
 |---|---|
 | client_id | 先頭は英小文字。英小文字、数字、ハイフンで 2〜45 文字。既存アプリと重複不可 |
-| callback_url | ブラウザが戻る完全な URL。http://localhost でポートとパスを指定。3000、8180、8888 はラボ用 |
+| callback_url | ブラウザが戻る完全な URL。http://localhost でポートとパスを指定。3000、4443、8180、8888 はラボ用 |
 | product | hr-read は本人と社員照会、profile-read は本人属性のみ |
 
 この登録で使えるのは付属の社員 API です。別業務の API を提供する場合は、[Proxy](../apigee/apiproxy/)、[Product](../apigee/tests/products.json)、[転送先](../app/gateway.py)、[API 実装](../app/backend.py) とテストを合わせて拡張します。

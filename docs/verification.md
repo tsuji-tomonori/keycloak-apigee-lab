@@ -13,7 +13,7 @@
 | 属性連携 | SAML の原価センター、アプリ・ユーザー属性、アクセストークンと ID トークンの使い分け、更新前後の JWT、M2M を確認 |
 | 静的検査 | Docker Compose v2.39.4 の config、actionlint 1.7.12、Bash、Ruff、JavaScript、JSON、XML の検査に合格 |
 
-Docker デーモンがないため、Docker によるビルド、Compose での実起動、コンテナ間の DNS は未検証です。環境変数の受け渡しは、docker compose exec の部分を同じ Python モジュールの直接実行に置き換え、テスト用の GITHUB_ENV で確認しました。GitHub ホストランナーでの実行、実際の Auth0 テナント、Entra ID、本番 Apigee への接続は行っていません。
+手元では Docker デーモンがないため、docker compose exec の部分を同じ Python モジュールの直接実行に置き換えました。Docker によるビルド、Compose での起動、コンテナ間の DNS とホストからの接続は GitHub ホストランナーで検査します。[コミット別の実行結果](https://github.com/tsuji-tomonori/keycloak-apigee-lab/actions/workflows/integration.yml) を確認してください。実際の Auth0 テナント、Entra ID、本番 Apigee への接続は行いません。
 
 ## 手元での再確認
 
@@ -28,4 +28,4 @@ uv run --no-project --with playwright==1.62.0 python tests/browser.py
 python3 scripts/with_lab.py -- uv run --no-project --with playwright==1.62.0 python tests/consumer_browser.py
 ```
 
-テスト後に別アプリを停止し、`docker compose down -v` を実行します。
+動的な登録と JWT を確認する場合は [管理 API 結合テスト](management.md) も実行します。テスト後に別アプリを停止し、`docker compose down -v` を実行します。
