@@ -1,0 +1,9 @@
+<APIProxy name="employee-api" revision="1">
+  <DisplayName>Employee API</DisplayName>
+  <Policies>
+    <Policy>VA</Policy><Policy>VJ</Policy><Policy>DenyClient</Policy>
+    <Policy>DenyScope</Policy><Policy>RemoveKey</Policy>
+  </Policies>
+  <ProxyEndpoints><ProxyEndpoint>default</ProxyEndpoint></ProxyEndpoints>
+  <TargetEndpoints><TargetEndpoint>default</TargetEndpoint></TargetEndpoints>
+</APIProxy>

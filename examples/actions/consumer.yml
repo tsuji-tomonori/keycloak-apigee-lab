@@ -1,0 +1,28 @@
+name: Application integration
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Replace both refs with the same full, reviewed commit SHA after publishing.
+      - uses: tsuji-tomonori/keycloak-apigee-lab@REPLACE_WITH_COMMIT_SHA
+        with:
+          client: demo-bff
+          # clients-file: tests/clients.json
+      - name: Verify configuration and run the caller's tests
+        run: |
+          test "$APP_ENV" = ci
+          test "$API_BASE_URL" = 'http://localhost:8888/hr'
+          test "$OIDC_ISSUER" = 'http://localhost:8180/realms/auth0'
+          curl -fsS "$OIDC_ISSUER/.well-known/openid-configuration" -o /dev/null
+          bash ./tests/run-integration.sh
+      - if: always()
+        uses: tsuji-tomonori/keycloak-apigee-lab@REPLACE_WITH_COMMIT_SHA
+        with:
+          operation: down

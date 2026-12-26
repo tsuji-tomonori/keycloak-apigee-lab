@@ -1,0 +1,33 @@
+[
+  {
+    "name": "hr-read",
+    "displayName": "hr-read",
+    "approvalType": "auto",
+    "environments": [
+      "test"
+    ],
+    "attributes": [],
+    "proxies": [
+      "employee-api"
+    ],
+    "apiResources": [
+      "/me",
+      "/employees/*"
+    ]
+  },
+  {
+    "name": "profile-read",
+    "displayName": "profile-read",
+    "approvalType": "auto",
+    "environments": [
+      "test"
+    ],
+    "attributes": [],
+    "proxies": [
+      "employee-api"
+    ],
+    "apiResources": [
+      "/me"
+    ]
+  }
+]

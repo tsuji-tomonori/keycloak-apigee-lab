@@ -1,0 +1,6 @@
+<VerifyJWT name="VJ">
+  <Algorithm>RS256</Algorithm>
+  <PublicKey><JWKS>@JWKS@</JWKS></PublicKey>
+  <Issuer ref="verifyapikey.VA.lab_issuer"/>
+  <Audience>@AUD@</Audience>
+</VerifyJWT>

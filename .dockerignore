@@ -1,0 +1,17 @@
+*
+!Dockerfile
+!app/
+!app/**
+!apigee/
+!apigee/**
+!tests/
+!tests/**
+!clients.json
+!requirements.txt
+**/__pycache__/
+**/.env*
+
+!config/
+!config/**
+!actions/
+!actions/**

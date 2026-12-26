@@ -1,0 +1,3 @@
+<VerifyAPIKey name="VA">
+  <APIKey ref="request.header.x-api-key"/>
+</VerifyAPIKey>

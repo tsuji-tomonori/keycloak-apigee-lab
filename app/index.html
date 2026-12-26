@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>認可の実験室 | Employee API</title>
+<link rel="stylesheet" href="/lab.css"><script src="/lab.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<span class="brand"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M16 2 28 7v8q0 9-12 15Q4 24 4 15V7Z"/><path d="m10 15 4 4 8-9"/></svg> 認可の実験室</span>
+<span class="env">PHASE 1　/　LOCAL</span>
+</div></header>
+<main class="wrap">
+<div class="bar intro"><h1>社員情報 API</h1><span id="status" role="status">接続確認中</span></div>
+<div class="flow">
+<div><i>01</i><b>Entra ID 役</b><small>Keycloak · SAML</small></div>
+<div><i>02</i><b>Auth0 役</b><small>Keycloak · JWT</small></div>
+<div><i>03</i><b>Apigee</b><small>API キー・JWT の検証</small></div>
+<div><i>04</i><b>FastAPI</b><small>部署・役職の判定</small></div>
+</div>
+<p id="alert" role="alert" hidden></p>
+<section id="start" class="grid">
+<article>
+<span class="cap">SIGN IN</span>
+<h2>利用アプリを選ぶ</h2>
+<label for="client">Application / Developer App</label>
+<select id="client">
+<option value="hr-portal">社員ポータル　hr-portal</option>
+<option value="profile-portal">本人照会　profile-portal</option>
+</select>
+<p id="product"></p>
+<label class="box"><input type="checkbox" id="scope" checked> employee:read を要求する</label>
+<button id="login" disabled>社員アカウントでログイン　→</button>
+<p class="muted">次の画面でユーザー名とパスワードを入力します。まずは開発部の課長 <code>user02</code> で試してください。</p>
+</article>
+<article>
+<span class="cap">TEST ACCOUNTS</span>
+<h2>テストユーザー</h2>
+<div class="password">共通パスワード　<code>Lab-pass-123</code><button id="copy" class="sub">コピー</button></div>
+<table><thead><tr><th>ユーザー名</th><th>社員番号</th><th>部署</th><th>役職</th></tr></thead><tbody id="users"></tbody></table>
+</article>
+</section>
+<section id="lab" hidden>
+<div class="bar account"><div><span class="cap" id="app"></span><h2 id="who"></h2></div>
+<button id="leave" class="sub">利用者・アプリを変更</button></div>
+<div class="grid">
+<article>
+<span class="cap">REQUEST</span><h2>API を呼び出す</h2>
+<label for="path">参照先</label><select id="path"><option value="me">自分の JWT 属性　/me</option></select>
+<label for="mode">認証情報</label><select id="mode"><option value="normal">ログイン中のアプリの API キーと JWT</option><option value="other">別アプリの API キーと JWT</option><option value="invalid">無効な API キーと JWT</option><option value="missing">API キーのみ（JWT なし）</option></select>
+<div class="endpoint"><b>GET</b> <code id="endpoint"></code></div>
+<button id="send">実行する　→</button>
+<p id="tip" class="muted"></p>
+</article>
+<article>
+<span class="cap">RESPONSE</span><h2>実行結果</h2>
+<div id="result" aria-live="polite"><div class="bar"><b id="http">未実行</b><code id="actual"></code></div><p id="reason">左の条件で API を呼び出してください。</p><pre id="body"></pre></div>
+</article>
+</div>
+<details><summary>署名を検証した JWT のクレームを確認</summary><pre id="claims"></pre></details>
+</section>
+<footer>ローカル検証専用　·　架空の社員データを使用しています。実際の認証情報は入力しないでください。</footer>
+</main></body></html>

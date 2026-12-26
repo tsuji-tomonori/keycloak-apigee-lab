@@ -1,0 +1,7 @@
+[
+  {
+    "client_id": "demo-bff",
+    "callback_url": "http://localhost:3100/callback",
+    "product": "hr-read"
+  }
+]

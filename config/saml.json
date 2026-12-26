@@ -1,0 +1,6 @@
+{
+  "employee_id": "employee_id",
+  "department_code": "department_code",
+  "job_title": "job_title",
+  "cost_center": "urn:example:hr:cost-center"
+}

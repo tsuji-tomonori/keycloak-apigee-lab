@@ -1,0 +1,34 @@
+[
+  {
+    "name": "hr-portal",
+    "displayName": "hr-portal",
+    "developerEmail": "demo@example.test",
+    "callbackUrl": "",
+    "expiryType": "never",
+    "apiProducts": [
+      "hr-read"
+    ],
+    "attributes": [
+      {
+        "name": "auth0_client_id",
+        "value": "hr-portal"
+      }
+    ]
+  },
+  {
+    "name": "profile-portal",
+    "displayName": "profile-portal",
+    "developerEmail": "demo@example.test",
+    "callbackUrl": "",
+    "expiryType": "never",
+    "apiProducts": [
+      "profile-read"
+    ],
+    "attributes": [
+      {
+        "name": "auth0_client_id",
+        "value": "profile-portal"
+      }
+    ]
+  }
+]

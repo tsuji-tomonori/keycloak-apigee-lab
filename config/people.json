@@ -1,0 +1,47 @@
+[
+  {
+    "username": "user01",
+    "employee_id": "E001",
+    "name": "佐藤 葵",
+    "department_code": "D001",
+    "department": "開発部",
+    "job_title": "一般社員",
+    "cost_center": "CC-01"
+  },
+  {
+    "username": "user02",
+    "employee_id": "E002",
+    "name": "田中 蓮",
+    "department_code": "D001",
+    "department": "開発部",
+    "job_title": "課長",
+    "cost_center": "CC-01"
+  },
+  {
+    "username": "user03",
+    "employee_id": "E003",
+    "name": "鈴木 凛",
+    "department_code": "D001",
+    "department": "開発部",
+    "job_title": "部長",
+    "cost_center": "CC-01"
+  },
+  {
+    "username": "user04",
+    "employee_id": "E004",
+    "name": "伊藤 岳",
+    "department_code": "D002",
+    "department": "営業部",
+    "job_title": "課長",
+    "cost_center": "CC-02"
+  },
+  {
+    "username": "user05",
+    "employee_id": "E005",
+    "name": "高橋 澪",
+    "department_code": "D002",
+    "department": "営業部",
+    "job_title": "一般社員",
+    "cost_center": "CC-02"
+  }
+]

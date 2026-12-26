@@ -1,0 +1,45 @@
+name: Keycloak and Apigee integration
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Check settings and install the standalone app
+        run: |
+          python -m unittest tests.test_profiles
+          python -m pip install -r examples/consumer/requirements.txt -r requirements.txt -r examples/management-requirements.txt playwright==1.62.0
+          python -m playwright install --with-deps --only-shell chromium
+      - name: Start the lab
+        uses: ./
+      - name: Verify all 38 API cases
+        run: docker compose -p "kcalab-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" exec -T web python -m tests.integration
+      - name: Test the original lab and the separate application in Chromium
+        run: |
+          python tests/browser.py
+          python -m uvicorn examples.consumer.main:app --host 127.0.0.1 --port 3100 --no-access-log &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          curl --fail --silent --show-error --retry 15 --retry-connrefused --retry-delay 1 http://localhost:3100/ -o /dev/null
+          python tests/consumer_browser.py
+      - name: Provision resources and verify SAML, JWT metadata and the deployed proxy
+        run: |
+          export COMPOSE_PROJECT_NAME="kcalab-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          python scripts/with_management.py -- python -m tests.management
+      - name: Remove the throwaway stack
+        if: always()
+        uses: ./
+        with:
+          operation: down

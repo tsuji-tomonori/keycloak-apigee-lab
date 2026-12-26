@@ -1,0 +1,3 @@
+<TargetEndpoint name="default">
+  <HTTPTargetConnection><URL>@TARGET@</URL></HTTPTargetConnection>
+</TargetEndpoint>

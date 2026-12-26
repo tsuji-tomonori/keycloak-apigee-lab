@@ -1,0 +1,11 @@
+{
+  "users": {
+    "user02": {
+      "app_metadata": {"region":"JP", "approval_limit":50000},
+      "user_metadata": {"language":"ja"}
+    }
+  },
+  "clients": {
+    "demo-bff": {"system_code":"HR", "tier":"internal"}
+  }
+}

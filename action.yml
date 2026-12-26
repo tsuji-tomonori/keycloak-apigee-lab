@@ -1,0 +1,23 @@
+name: Keycloak and Apigee lab
+description: Start an isolated local SAML, OIDC and Apigee test stack on the caller's Linux runner, or tear it down.
+inputs:
+  operation:
+    description: up or down
+    default: up
+  client:
+    description: Server-side client_id to inject into the caller's next steps
+    default: demo-bff
+  clients-file:
+    description: Optional JSON file in the caller repository, relative to its root
+    default: ''
+runs:
+  using: composite
+  steps:
+    - name: Manage the test stack
+      shell: bash
+      env:
+        OPERATION: ${{ inputs.operation }}
+        LAB_CLIENT: ${{ inputs.client }}
+        LAB_FILE: ${{ inputs.clients-file }}
+      run: |
+        bash "$GITHUB_ACTION_PATH/scripts/actions.sh"

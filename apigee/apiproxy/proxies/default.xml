@@ -1,0 +1,19 @@
+<ProxyEndpoint name="default">
+  <PreFlow name="PreFlow">
+    <Request>
+      <Step><Name>VA</Name></Step>
+      <Step><Name>VJ</Name></Step>
+      <Step><Name>DenyClient</Name>
+        <Condition>(jwt.VJ.claim.azp = null) or (verifyapikey.VA.auth0_client_id = null) or (jwt.VJ.claim.azp != verifyapikey.VA.auth0_client_id)</Condition>
+      </Step>
+      <Step><Name>DenyScope</Name>
+        <Condition>(jwt.VJ.claim.scope = null) or !(jwt.VJ.claim.scope JavaRegex "(^|.* )employee:read( .*|$)")</Condition>
+      </Step>
+      <Step><Name>RemoveKey</Name></Step>
+    </Request>
+    <Response/>
+  </PreFlow>
+  <Flows/>
+  <HTTPProxyConnection><BasePath>/hr</BasePath></HTTPProxyConnection>
+  <RouteRule name="route"><TargetEndpoint>default</TargetEndpoint></RouteRule>
+</ProxyEndpoint>
